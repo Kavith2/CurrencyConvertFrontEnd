@@ -1,0 +1,37 @@
+<div class="converter-wrapper d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card converter-card shadow-lg border-0">
+    <div class="card-body p-4">
+      <h3 class="text-center mb-4 fw-bold text-gradient">💱 Currency Converter</h3>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold text-muted">Amount</label>
+        <input type="number" class="form-control form-control-lg" placeholder="Enter amount"
+               [(ngModel)]="amount">
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold text-muted">From</label>
+          <select class="form-select form-select-lg" [(ngModel)]="fromCurrency">
+            <option *ngFor="let code of symbols" [value]="code">{{ code }}</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold text-muted">To</label>
+          <select class="form-select form-select-lg" [(ngModel)]="toCurrency">
+            <option *ngFor="let code of symbols" [value]="code">{{ code }}</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary w-100 mt-4 py-2 fw-semibold"
+              (click)="convert()">Convert</button>
+
+      <div *ngIf="result !== undefined" class="result-box mt-4 text-center">
+        <p class="mb-0 text-muted">{{ amount }} {{ fromCurrency }} equals</p>
+        <h4 class="fw-bold text-success display-6">{{ result | number:'1.2-2' }} {{ toCurrency }}</h4>
+      </div>
+    </div>
+  </div>
+</div>
